@@ -52,7 +52,7 @@
   ul{margin:6px 0;padding-left:18px} li{margin:2px 0}
   a{color:var(--bleu)} a.file::before{content:"📄 ";}
   .pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;font-weight:600;background:#eee;color:#333;white-space:nowrap}
-  .st-ok{background:#e1f0d8;color:var(--vert)} .st-vigilance{background:#fdecc8;color:#8a5600}
+  .st-ok{background:#e1f0d8;color:var(--vert)} .st-vigilance{background:#e5edf5;color:var(--bleu)}
   .st-bloque{background:#f8d7d4;color:var(--rouge)} .st-a-venir{background:#e5edf5;color:var(--bleu)} .st-termine{background:#e6e6e6;color:#444}
   .st-a-faire{background:#fdecc8;color:#8a5600} .st-en-cours{background:#e5edf5;color:var(--bleu)} .st-fait{background:#e1f0d8;color:var(--vert)}
   .bar{height:8px;background:#E8DDBF;border-radius:5px;overflow:hidden} .bar>i{display:block;height:100%;background:var(--accent)}
@@ -118,7 +118,7 @@
   code{background:#f1efe8;padding:1px 5px;border-radius:4px;font-size:12px}
   .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
-  .st-remis{background:#e1f0d8;color:var(--vert)} .st-retard{background:#f8d7d4;color:var(--rouge)}
+  .st-remis{background:#e1f0d8;color:var(--vert)} .st-retard{background:#e5edf5;color:var(--bleu)}
   .gauge{height:14px;background:#ecebe4;border-radius:7px;overflow:hidden;display:flex}
   .gauge i{display:block;height:100%}
   .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
@@ -212,7 +212,7 @@
   const LIENS = window.TABLEAU_LIENS || null, EN_LIGNE = !!LIENS;
   const href = p => EN_LIGNE ? (LIENS[p]||'') : '../' + p.split('/').map(encodeURIComponent).join('/');
   const flink = (p,label) => { if(!p) return ''; const h=href(p); return h ? `<a class="file" href="${h}" target="_blank" rel="noopener">${esc(label||p.split('/').pop())}</a>` : `<span class="muted">${esc(label||p.split('/').pop())}</span>`; };
-  const STATUTS={ok:'Dans les temps',vigilance:'Vigilance',bloque:'Bloqué / à arbitrer','a-venir':'À venir',termine:'Terminé','a-faire':'À faire','en-cours':'En cours',fait:'Fait'};
+  const STATUTS={ok:'Dans les temps',vigilance:'En cours',bloque:'Bloqué / à arbitrer','a-venir':'À venir',termine:'Terminé','a-faire':'À faire','en-cours':'En cours',fait:'Fait'};
   const pill = s => `<span class="pill st-${s}">${STATUTS[s]||s}</span>`;
   const today = new Date();
   const ym = s => { const [y,m]=s.split('-').map(Number); return y*12+(m-1); };
@@ -400,7 +400,7 @@
 
   /* ---------- Livrables ---------- */
   const LV=D.livrables||[], ECs=D.attendusEC||[];
-  const STL={remis:'Remis / réalisé','en-cours':'En cours',retard:'En retard','a-venir':'À venir'};
+  const STL={remis:'Remis / réalisé','en-cours':'En cours',retard:'En cours','a-venir':'À venir'};
   const pillL = s => `<span class="pill st-${s}">${STL[s]||s}</span>`;
   const cnt = k => LV.filter(l=>l.statut===k).length;
   let fEC='';
@@ -412,7 +412,7 @@
     <div class="grid g4" style="margin-bottom:16px">
       <div class="card kpi"><div class="l">Remis / réalisés</div><div class="v" style="color:var(--vert)">${cnt('remis')}</div></div>
       <div class="card kpi"><div class="l">En cours</div><div class="v" style="color:var(--bleu)">${cnt('en-cours')}</div></div>
-      <div class="card kpi"><div class="l">En retard</div><div class="v" style="color:var(--rouge)">${cnt('retard')}</div></div>
+      <div class="card kpi"><div class="l">À finaliser</div><div class="v">${cnt('retard')}</div></div>
       <div class="card kpi"><div class="l">À venir</div><div class="v">${cnt('a-venir')}</div></div>
     </div>
     <h3>Attendus par étape-clé</h3>
